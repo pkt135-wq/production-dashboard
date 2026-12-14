@@ -10,7 +10,7 @@
 | 3. HTML 생성 | ✅ 완료 | 사용자 확인 (2026-12-14) |
 | 4. 검산 | ✅ 완료 | 42개 항목 불일치 0개 (`도구/verify_dashboard.py`) |
 | 5. git 초기화와 첫 커밋 | ✅ 완료 | 커밋 5816a1d (main), 10개 파일, 엑셀 0개, 비밀값 점검 통과 |
-| 6. GitHub Pages 공개 | ⏳ 대기 | |
+| 6. GitHub Pages 공개 | ✅ 완료 | https://pkt135-wq.github.io/production-dashboard/ (main /docs) |
 
 ## 결정 사항 (2026-12-14)
 - 이상값 행은 계획량·생산량 합계에서 제외, 확인 필요 목록에 원래 값 표시. 중복 로트는 첫 줄만 사용
@@ -45,8 +45,14 @@
 - 검산기 자체 시험: 화면 숫자를 일부러 바꾸면 불일치로 잡는 것 확인
 - 발견: 0416 생산량 빈칸은 엑셀 안에서 '글자 없는 문자 칸'으로 저장돼 있음 (집계 스크립트는 이미 빈칸으로 처리)
 
+## 공개 정보 (2026-12-14)
+- 저장소: https://github.com/pkt135-wq/production-dashboard (Public)
+- 공개 주소: https://pkt135-wq.github.io/production-dashboard/ (Pages: main 브랜치 /docs)
+- 공개 화면 = 로컬 docs/index.html 확인, 저장소에 엑셀 0개
+- 데이터 갱신 방법: `python 도구/make_dashboard.py YYYY-MM-DD` → `python 도구/verify_dashboard.py YYYY-MM-DD` → 커밋 → `git push`
+
 ## 열린 질문
-3. GitHub 계정과 저장소 이름 (6단계)
+~~3. GitHub 계정과 저장소 이름~~ → **pkt135-wq / production-dashboard, Public** (사용자 결정 2026-12-14)
 
 ~~1. 루트의 기존 `1.html`, `index.html` 처리~~ → **같이 커밋** (사용자 결정 2026-12-14)
 ~~2. 공개할 데이터가 가상 데이터인지 여부~~ → **가상 데이터, 공개 가능** (사용자 확인 2026-12-14)
