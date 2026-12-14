@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>홍길동 | Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#f6f7f9; --surface:#ffffff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb;
+    --accent:#2b59ff; --accent-soft:#eef2ff; --accent-ink:#1e3fd1;
+    --radius:16px; --shadow:0 1px 2px rgba(17,24,39,.04),0 8px 24px rgba(17,24,39,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ---------- 즉각 반응 공통 ---------- */
+  .tap{transition:transform .08s ease, box-shadow .15s ease, background-color .15s ease, border-color .15s ease;
+       -webkit-tap-highlight-color:transparent;cursor:pointer;position:relative;overflow:hidden}
+  .tap:active{transform:scale(.97)}
+  .ripple{position:absolute;border-radius:50%;transform:scale(0);background:currentColor;opacity:.18;
+          animation:rip .45s ease-out forwards;pointer-events:none}
+  @keyframes rip{to{transform:scale(4);opacity:0}}
+
+  /* ---------- 헤더 ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.82);backdrop-filter:saturate(180%) blur(12px);
+         border-bottom:1px solid transparent;transition:border-color .2s}
+  header.scrolled{border-bottom-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:-.02em;font-size:18px}
+  .logo span{color:var(--accent)}
+  .menu{display:flex;gap:4px}
+  .menu a{padding:8px 14px;border-radius:10px;font-size:14px;font-weight:500;color:var(--muted)}
+  .menu a:hover{background:var(--surface);color:var(--ink)}
+  .menu a.on{color:var(--accent);background:var(--accent-soft)}
+  .burger{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);
+          align-items:center;justify-content:center}
+  .burger i{display:block;width:16px;height:2px;background:var(--ink);position:relative}
+  .burger i::before,.burger i::after{content:"";position:absolute;left:0;width:16px;height:2px;background:var(--ink)}
+  .burger i::before{top:-5px}.burger i::after{top:5px}
+
+  /* ---------- 히어로 ---------- */
+  .hero{padding:72px 0 56px}
+  .hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--surface);
+         border:1px solid var(--line);font-size:13px;color:var(--muted);font-weight:500}
+  .dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px #dcfce7}
+  h1{font-size:clamp(34px,5.4vw,56px);line-height:1.15;letter-spacing:-.035em;font-weight:800;margin:20px 0 16px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{font-size:clamp(16px,1.8vw,18px);color:var(--muted);max-width:540px}
+  .cta{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid transparent}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{background:#000;box-shadow:0 6px 18px rgba(17,24,39,.2)}
+  .btn-ghost{background:var(--surface);border-color:var(--line)}
+  .btn-ghost:hover{border-color:#cbd5e1}
+
+  .profile{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+  .avatar{width:84px;height:84px;border-radius:22px;background:linear-gradient(135deg,var(--accent),#7c3aed);
+          display:grid;place-items:center;color:#fff;font-size:32px;font-weight:800;margin-bottom:18px}
+  .profile h3{font-size:20px;letter-spacing:-.02em}
+  .profile .role{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .kv{display:grid;grid-template-columns:72px 1fr;row-gap:10px;font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+  .kv dt{color:var(--muted)} .kv dd{font-weight:500}
+
+  /* ---------- 섹션 공통 ---------- */
+  section{padding:56px 0}
+  .eyebrow{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+  h2{font-size:clamp(26px,3.4vw,34px);letter-spacing:-.03em;font-weight:800;margin:6px 0 28px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+
+  /* 소개 */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+  .about-grid p{color:#374151;margin-bottom:12px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .stat b{display:block;font-size:30px;letter-spacing:-.03em;font-weight:800}
+  .stat span{color:var(--muted);font-size:13px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:500}
+
+  /* 담당업무 */
+  .duty-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .duty .ico{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:14px}
+  .duty h4{font-size:17px;margin-bottom:6px;letter-spacing:-.01em}
+  .duty p{color:var(--muted);font-size:14px}
+  .duty:hover{border-color:#c7d2fe;box-shadow:var(--shadow)}
+
+  /* 경력 타임라인 */
+  .timeline{position:relative;padding-left:28px}
+  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .t-item{position:relative;margin-bottom:16px}
+  .t-item::before{content:"";position:absolute;left:-27px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+  .t-item.past::before{border-color:#cbd5e1}
+  .t-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+  .t-head h4{font-size:17px;letter-spacing:-.01em}
+  .period{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .t-org{color:var(--accent-ink);font-weight:600;font-size:14px;margin:2px 0 8px}
+  .t-item ul{padding-left:18px;color:#374151;font-size:14px}
+  .t-item li{margin:3px 0}
+
+  /* 프로젝트 */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .proj{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;min-height:240px}
+  .proj:hover{border-color:var(--accent);box-shadow:0 10px 30px rgba(43,89,255,.12)}
+  .proj .num{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:26px;font-weight:800;
+             background:var(--bg);border:1px solid var(--line);margin-bottom:18px;transition:background .15s,color .15s}
+  .proj:hover .num{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .proj.final .num{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .proj small{color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.04em}
+  .proj h4{font-size:19px;letter-spacing:-.02em;margin:4px 0 8px}
+  .proj p{color:var(--muted);font-size:14px;flex:1}
+  .proj .go{margin-top:16px;font-size:14px;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:6px}
+  .proj .go svg{transition:transform .15s}
+  .proj:hover .go svg{transform:translateX(4px)}
+
+  /* 연락 */
+  .contact{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+           background:var(--ink);color:#fff;border-radius:24px;padding:36px}
+  .contact h3{font-size:clamp(22px,3vw,28px);letter-spacing:-.02em}
+  .contact p{color:#9ca3af;margin-top:6px}
+  .contact .btn{background:#fff;color:var(--ink)}
+  .contact .btn-line{background:transparent;color:#fff;border-color:#374151}
+
+  footer{padding:32px 0 48px;color:var(--muted);font-size:13px;text-align:center}
+
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;
+         border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:100}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* 등장 애니메이션 */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{transition:none!important;animation:none!important}}
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width:900px){
+    .hero-grid,.about-grid{grid-template-columns:1fr}
+    .duty-grid,.proj-grid{grid-template-columns:1fr 1fr}
+    .proj.final{grid-column:1/-1}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 18px}
+    .burger{display:flex}
+    .menu{position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--surface);
+          border-bottom:1px solid var(--line);padding:8px 18px 14px;display:none}
+    .menu.open{display:flex}
+    .menu a{padding:12px 14px}
+    .hero{padding:40px 0 24px}
+    section{padding:40px 0}
+    .duty-grid,.proj-grid{grid-template-columns:1fr}
+    .proj{min-height:auto}
+    .cta .btn{flex:1;justify-content:center}
+    .contact{padding:28px 22px}
+    .contact .btn{flex:1;justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo tap">홍길동<span>.</span></a>
+    <nav class="menu" id="menu">
+      <a href="#about" class="tap">소개</a>
+      <a href="#work" class="tap">담당 업무</a>
+      <a href="#career" class="tap">경력</a>
+      <a href="#projects" class="tap">프로젝트</a>
+      <a href="#contact" class="tap">연락처</a>
+    </nav>
+    <button class="burger tap" id="burger" aria-label="메뉴 열기"><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="badge"><span class="dot"></span>바이브코딩으로 업무를 바꾸는 중</span>
+        <h1>데이터와 사람을 잇는<br><em>실무형 문제 해결자</em>입니다.</h1>
+        <p class="lead">반복되는 업무를 도구로 바꾸고, 복잡한 정보를 누구나 쓰기 쉬운 형태로 정리합니다. AI와 함께 빠르게 만들고, 현장에서 검증합니다.</p>
+        <div class="cta">
+          <a href="#projects" class="btn btn-primary tap">프로젝트 보기
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#contact" class="btn btn-ghost tap">연락하기</a>
+        </div>
+      </div>
+      <aside class="profile reveal">
+        <div class="avatar">홍</div>
+        <h3>홍길동</h3>
+        <div class="role">Hong Gildong · 선임 매니저</div>
+        <dl class="kv">
+          <dt>소속</dt><dd>○○주식회사 디지털혁신팀</dd>
+          <dt>직무</dt><dd>업무 자동화 · 데이터 분석</dd>
+          <dt>경력</dt><dd>8년차</dd>
+          <dt>위치</dt><dd>서울</dd>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="eyebrow">About</div>
+      <h2>자기소개</h2>
+      <div class="about-grid">
+        <div class="card reveal">
+          <p>안녕하세요, ○○주식회사 디지털혁신팀에서 일하고 있는 홍길동입니다. 현업의 불편함을 가장 가까이에서 듣고, 그것을 작고 빠른 도구로 해결하는 일을 좋아합니다.</p>
+          <p>최근에는 생성형 AI를 활용한 바이브코딩으로 아이디어를 하루 만에 시제품으로 만들고, 동료들과 함께 다듬어 실제 업무에 적용하고 있습니다.</p>
+          <div class="tags">
+            <span class="tag">업무 자동화</span><span class="tag">데이터 시각화</span>
+            <span class="tag">프로세스 개선</span><span class="tag">생성형 AI</span><span class="tag">HTML · JS</span>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat reveal"><b data-count="8">0</b><span>년 실무 경력</span></div>
+          <div class="stat reveal"><b data-count="24">0</b><span>개 개선 과제 수행</span></div>
+          <div class="stat reveal"><b data-count="1200" data-suffix="h">0</b><span>연간 절감 업무시간</span></div>
+          <div class="stat reveal"><b data-count="3">0</b><span>개 바이브코딩 결과물</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="eyebrow">Responsibilities</div>
+      <h2>담당 업무</h2>
+      <div class="duty-grid">
+        <div class="card duty tap reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="3.5"/></svg></div>
+          <h4>업무 자동화</h4>
+          <p>반복 보고·집계 업무를 분석해 자동화 도구로 전환하고 운영합니다.</p>
+        </div>
+        <div class="card duty tap reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+          <h4>데이터 분석 · 시각화</h4>
+          <p>흩어진 데이터를 정리해 의사결정에 바로 쓰는 대시보드로 만듭니다.</p>
+        </div>
+        <div class="card duty tap reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.6 3 5.2"/></svg></div>
+          <h4>AI 활용 교육</h4>
+          <p>사내 구성원 대상 생성형 AI·바이브코딩 실습 교육을 기획하고 진행합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREER -->
+  <section id="career">
+    <div class="wrap">
+      <div class="eyebrow">Career</div>
+      <h2>주요 경력</h2>
+      <div class="timeline">
+        <div class="t-item reveal">
+          <div class="card">
+            <div class="t-head"><h4>선임 매니저</h4><span class="period">2022.03 – 현재</span></div>
+            <div class="t-org">○○주식회사 · 디지털혁신팀</div>
+            <ul>
+              <li>전사 보고 자동화 프로젝트 리드, 월 100시간 이상 업무 절감</li>
+              <li>부서별 KPI 대시보드 구축 및 운영</li>
+              <li>생성형 AI 활용 가이드 제작 및 사내 교육 진행</li>
+            </ul>
+          </div>
+        </div>
+        <div class="t-item past reveal">
+          <div class="card">
+            <div class="t-head"><h4>매니저</h4><span class="period">2019.01 – 2022.02</span></div>
+            <div class="t-org">○○주식회사 · 경영기획팀</div>
+            <ul>
+              <li>사업계획 수립 및 실적 분석 담당</li>
+              <li>엑셀 기반 집계 프로세스 표준화</li>
+            </ul>
+          </div>
+        </div>
+        <div class="t-item past reveal">
+          <div class="card">
+            <div class="t-head"><h4>사원</h4><span class="period">2017.01 – 2018.12</span></div>
+            <div class="t-org">△△컨설팅 · 리서치팀</div>
+            <ul>
+              <li>시장조사 및 데이터 수집·분석 보고서 작성</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="eyebrow">Projects</div>
+      <h2>프로젝트</h2>
+      <div class="proj-grid">
+        <a href="1.html" class="proj tap reveal">
+          <div class="num">1</div>
+          <small>VIBE CODING #1</small>
+          <h4>바이브코딩 결과물 1</h4>
+          <p>첫 번째 바이브코딩 실습 결과물입니다. 설명을 이곳에 입력하세요.</p>
+          <span class="go">열어보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a href="2.html" class="proj tap reveal">
+          <div class="num">2</div>
+          <small>VIBE CODING #2</small>
+          <h4>바이브코딩 결과물 2</h4>
+          <p>두 번째 바이브코딩 실습 결과물입니다. 설명을 이곳에 입력하세요.</p>
+          <span class="go">열어보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a href="3.html" class="proj final tap reveal">
+          <div class="num">3</div>
+          <small>FINAL PROJECT</small>
+          <h4>최종 프로젝트</h4>
+          <p>과정의 최종 프로젝트입니다. 문제 정의와 해결 방법을 이곳에 소개하세요.</p>
+          <span class="go">열어보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div>
+          <h3>함께 일하고 싶으신가요?</h3>
+          <p>업무 개선 아이디어, 협업 제안 모두 환영합니다.</p>
+        </div>
+        <div class="cta" style="margin-top:0">
+          <button class="btn tap" id="copyMail" data-mail="hong@example.com">이메일 복사</button>
+          <a class="btn btn-line tap" href="mailto:hong@example.com">메일 보내기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 홍길동. All rights reserved.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+  // 클릭 즉시 리플 효과
+  document.addEventListener('pointerdown', e => {
+    const el = e.target.closest('.tap'); if (!el) return;
+    const r = el.getBoundingClientRect(), s = Math.max(r.width, r.height);
+    const d = document.createElement('span');
+    d.className = 'ripple';
+    d.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s/2}px;top:${e.clientY - r.top - s/2}px`;
+    el.appendChild(d); setTimeout(() => d.remove(), 500);
+  });
+
+  // 모바일 메뉴
+  const menu = document.getElementById('menu');
+  document.getElementById('burger').onclick = () => menu.classList.toggle('open');
+  menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.classList.remove('open'));
+
+  // 헤더 경계선 + 현재 섹션 표시
+  const hdr = document.getElementById('hdr');
+  const links = [...menu.querySelectorAll('a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const onScroll = () => {
+    hdr.classList.toggle('scrolled', scrollY > 8);
+    let cur = -1;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 140) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // 토스트
+  const toast = document.getElementById('toast'); let tt;
+  const showToast = m => { toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), 1600); };
+
+  // 이메일 복사
+  document.getElementById('copyMail').onclick = async e => {
+    const mail = e.currentTarget.dataset.mail;
+    try { await navigator.clipboard.writeText(mail); showToast('이메일 주소를 복사했어요: ' + mail); }
+    catch { showToast(mail); }
+  };
+
+  // 프로젝트 링크: 아직 파일이 없을 때 대비 (클릭 즉시 피드백)
+  document.querySelectorAll('.proj').forEach(p => p.addEventListener('click', () => showToast(p.querySelector('h4').textContent + ' 페이지로 이동합니다')));
+
+  // 숫자 카운트업
+  const countUp = el => {
+    const end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now(), dur = 900;
+    const step = t => { const k = Math.min((t - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - k, 3)));
+      el.textContent = v.toLocaleString() + suf; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+
+  // 스크롤 등장
+  const io = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('in');
+    en.target.querySelectorAll('[data-count]').forEach(countUp);
+    io.unobserve(en.target);
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
